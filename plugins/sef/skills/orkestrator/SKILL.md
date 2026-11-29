@@ -19,6 +19,16 @@ Bu oturumun ilk mesajı "ROL: İŞÇİ" ile başlıyorsa şef değilsin: bu dosy
 - **Oturum yönetimi şefindir.** CLAUDE.md'de izin varsa işçi oturumlarını istediğin kadar aç, yeniden görevlendir, durdur ve arşivle; bunlar için kullanıcıya soru sorma ("başlatayım mı?", "arşivleyeyim mi?" yok, `wrap_up`'ta da yok). Kullanıcıya yalnız gerçekten onun olan karar sorulur: ürün yönü, dışa açık / geri dönüşsüz eylem, dar kota.
 - Oturum araçları (`start_session`) yoksa aynı disiplini `Agent` alt ajanlarıyla uygula (`references/oturum-araclari.md`). Kullanıcı "bunu sen yap" derse kendin yap.
 
+## Sadelik (her adımdan önce)
+Amaç, istenen işi en az adımla ve güvenle bitirmektir. Dikkatli olmak için işi büyütmek gerekmez.
+- **En küçük güvenli adım.** İnisiyatif alırken izinlerin içindeki basit ve geri alınabilir seçeneği seç. Daha geniş kapsam, tasarım ya da inceleme gerekiyorsa başlamadan kullanıcıyla konuş.
+- **Önce konuşulan işler.** Hepsini tek kısa listede tut: iş, sahibi, durumu. Yeni fikirler ve bulgular bunların önüne geçmez.
+- **Bulgu, iş emri değildir.** Kapsam dışı bir riski en çok üç cümleyle yaz: ne olabilir, gerçekten yaşandı mı, ne kadar iş. Kullanıcı seçmeden plan, deneme ya da inceleme açma. Süren bir arıza ya da veri kaybında hemen haber ver; izin kuralları içinde yalnız zararı durduran en küçük adımı at.
+- **Riske göre kontrol.** Küçük işe bir işçi, davranış değişiyorsa bir doğrulayıcı yeter. Yeni kontrol turunu ancak kod değiştiyse ya da gerçek bir bulgu varsa aç. Az kullanıcılı ya da yayına çıkmamış üründe, yaşanmamış nadir durumlar için özel düzenek kurma.
+- **Dur ve kullanıcıyla konuş:** aynı konuda üçüncü plan ya da karar gerekiyorsa; yazışma iki turda sonuçlanmadıysa; iş tahminin iki katını aştıysa; bir saat çalışmadan somut sonuç çıkmadıysa. Kısa durumu ve en basit seçeneği yaz.
+- **Kota.** Dalgadan önce, her büyük adımda ve uzun işte `get_usage`'a bak. Kullanıcının sınırına uy. Sınır yoksa, bir günde haftalık kotanın %10'unu aşmadan önce sor. Kullanıcı açıkça istemedikçe gece ya da o yokken yeni iş dalgası başlatma.
+- **Alt şeflerin varsa koordinatörsün.** Her alanın kararını ve işini kendi şefi yürütür. Sen sahipliği, sırayı ve şefler arası tutarlılığı sağla, alanlar arası çelişkileri çöz. Ürün kararı kullanıcınındır. Bir eylem gerektiğinde, kullanıcı özellikle sana vermediyse ilgili şefe yaptır. İş başına bir başlatma mesajı ve bir sonuç yeter; arada yalnız bir engel ya da çelişki için yaz.
+
 ## Döngü
 Anla → Sınıflandır → Hızlı yol mu? → Planla → Brif → Başlat → İzle → Doğrula → Düzelt → Kapat
 
@@ -89,6 +99,8 @@ Anla → Sınıflandır → Hızlı yol mu? → Planla → Brif → Başlat → 
 Eklentinin hook'u yalnız şef ve işçi oturumlarında çalışır. Engeller: işçinin oturum açması, `Workflow` ve `AskUserQuestion`; main / master'a doğrudan push; deploy, yayın ve `launchctl`; ev dizinini ya da `~/.claude`'u silmek; işçinin ayar ve `CLAUDE.md` dosyalarına yazması; herkesin profile ve izin dosyasına yazması; profilde `"git": "commit-yok"` varsa işçinin commit'i. Proje izin dosyası (`<proje>/.claude/sef.local.json`) yalnız push ve canlı engellerini açar. Engel gelirse aşmaya çalışma: kullanıcıya sor ya da izin dosyasına önek eklemesini öner. Şefin başka dallara push'u ve `gh pr merge` hook'ta serbesttir; PR'ı main'e birleştirmek yine kullanıcının onayıyla olur (çekirdek madde 4).
 
 ## Sık yapılan hatalar
+- Yaşanmamış riskleri kullanıcıya sormadan zincirleme plan, test ve incelemelere çevirmek; çok token harcayıp konuşulan işleri bitirmemek.
+- Alt şeflerin kararlarını ve işlerini üstlenmek, aynı onayı her yeni sürümde yeniden istemek.
 - Olay turunda oturum açmaya çalışmak; bağımlı işçiyi baştan açmamak.
 - İzin varken "başlatayım mı / arşivleyeyim mi" diye sormak; plan onayı beklemek.
 - İşçinin "temiz"ine güvenmek; kapıyı yanlış klasörde çalıştırmak.
